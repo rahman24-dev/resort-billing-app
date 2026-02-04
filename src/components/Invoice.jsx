@@ -3,8 +3,7 @@ import { Save } from 'lucide-react';
 
 function Invoice({ items, customerName, saveBill, billNo, organizerName }) {
   const subTotal = items.reduce((sum, item) => sum + item.total, 0);
-  const gst = subTotal * 0.18;
-  const grandTotal = subTotal + gst;
+  const grandTotal = subTotal;
   const isEmpty = items.length === 0;
   const date = new Date().toLocaleString();
 
@@ -28,8 +27,6 @@ function Invoice({ items, customerName, saveBill, billNo, organizerName }) {
       </div>
 
       <div className="invoice-amounts">
-        <p>Subtotal: <strong>₹{subTotal.toFixed(2)}</strong></p>
-        <p>GST (18%): <strong>₹{gst.toFixed(2)}</strong></p>
         <hr />
         <h2>Grand Total: ₹{grandTotal.toFixed(2)}</h2>
       </div>

@@ -68,8 +68,7 @@ function App() {
     }
 
     const subTotal = items.reduce((sum, item) => sum + item.total, 0);
-    const gst = subTotal * 0.18;
-    const grandTotal = subTotal + gst;
+    const grandTotal = subTotal;
 
     try {
       await addDoc(collection(db, "bills"), {
@@ -83,7 +82,6 @@ function App() {
         paymentMethod: paymentMethod,
         items: items,
         subTotal: subTotal,
-        gst: gst,
         grandTotal: grandTotal,
         createdAt: Timestamp.now()
       });

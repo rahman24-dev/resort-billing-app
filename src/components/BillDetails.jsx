@@ -60,8 +60,6 @@ function BillDetails({ bill, onBack }) {
 
         {/* Totals */}
         <div className='invoice-detail-totals'>
-          <p>Subtotal: ₹{bill.subTotal?.toFixed(2)}</p>
-          <p>GST (18%): ₹{bill.gst?.toFixed(2)}</p>
           <h2>Grand Total: ₹{bill.grandTotal?.toFixed(2)}</h2>
         </div>
 
